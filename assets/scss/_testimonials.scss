@@ -1,0 +1,120 @@
+// _testimonials.scss
+
+.section-testimonials {
+    background-color: $color-bg;
+    padding: $spacing-xl 0 0;
+    text-align: center;
+}
+
+// ── Wrapper ──────────────────────────────────────────────
+.testimonials-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    padding: 0 $spacing-lg;
+}
+
+// ── Carousel ─────────────────────────────────────────────
+.testimonials-carousel {
+    overflow: hidden;
+}
+
+.testimonial-item {
+    transition: opacity 0.4s ease;
+}
+
+// ── Quote icon ───────────────────────────────────────────
+.testimonial-content {
+    &::before {
+        content: '\201C';
+        display: block;
+        font-family: $font-primary;
+        font-size: 4rem;
+        color: $color-muted;
+        line-height: 1;
+        margin-bottom: $spacing-sm;
+    }
+}
+
+// ── Quote text ───────────────────────────────────────────
+.testimonial-text p {
+    font-family: $font-primary;
+    //font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: rgba($color-text, 0.7);
+    margin: 0;
+}
+
+// ── Author ───────────────────────────────────────────────
+.testimonial-author {
+    margin-top: $spacing-md;
+    color: rgba($color-text, 0.5);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+
+    strong {
+        font-weight: $weight-regular;
+    }
+}
+
+// ── Date (hide it) ───────────────────────────────────────
+.testimonial-date {
+    display: none;
+}
+
+// ── Nav arrows ───────────────────────────────────────────
+.testimonials-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba($color-text, 0.3);
+    font-size: 2rem;
+    cursor: pointer;
+    padding: $spacing-xs;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: $transition;
+
+    &:hover {
+        color: rgba($color-text, 0.7);
+    }
+
+    &--prev {
+        left: 0;
+    }
+
+    &--next {
+        right: 0;
+    }
+}
+
+// ── Responsive ───────────────────────────────────────────
+@include for-tablet {
+    .testimonials-wrapper {
+        padding: 0 $spacing-md;
+    }
+
+    .testimonial-text p {
+        font-size: 1.1rem;
+    }
+}
+
+@include for-mobile {
+    .testimonials-wrapper {
+        padding: 0 $spacing-sm;
+    }
+
+    .testimonial-text p {
+        font-size: 1rem;
+    }
+
+    .testimonials-nav {
+        font-size: 1.5rem;
+    }
+}

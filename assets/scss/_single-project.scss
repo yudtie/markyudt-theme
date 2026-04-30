@@ -1,0 +1,378 @@
+// _single-project.scss
+
+// ── Hero ──────────────────────────────────────────────────
+
+.project-hero {
+    position: sticky;
+    top: 0;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: $color-bg;
+    z-index: 0;
+}
+
+.project-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        //filter: blur(4px) brightness(0.2);
+        transform: scale(1.05);
+    }
+}
+
+.project-hero__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 $spacing-md;
+    width: 100%;
+}
+
+.project-hero__back {
+    display: inline-block;
+    font-family: $font-primary;
+    font-size: 12px;
+    font-weight: $weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: $color-muted;
+    margin-bottom: $spacing-md;
+    transition: $transition;
+
+    &:hover {
+        color: $color-accent;
+    }
+}
+
+.project-hero__title {
+    font-family: $font-primary;
+    font-size: 72px;
+    font-weight: $weight-light;
+    color: $color-text;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    text-align: center;
+
+    @include for-tablet {
+        font-size: 48px;
+    }
+
+    @include for-mobile {
+        font-size: 32px;
+    }
+}
+
+// ── Content scrolls over hero ─────────────────────────────
+
+.project-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border-top: solid 1px rgba(255, 255, 255, .05);
+    margin-top: 0px;
+    box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.8);
+    padding-top: $spacing-lg;
+
+
+    // Blue glow — top right
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 500px;
+        background: radial-gradient(ellipse at top center,
+                rgba(174, 175, 175, 0.1) 0%,
+                rgba(122, 123, 124, 0.1) 40%,
+                transparent 70%);
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: 0;
+    }
+}
+
+// ── Overview ──────────────────────────────────────────────
+
+.project-overview {
+    //background-color: $color-bg;
+    padding: $spacing-lg 0;
+
+    @include for-mobile {
+        padding: $spacing-md 0;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+
+.project-overview__content {
+    margin-bottom: $spacing-lg;
+}
+
+.project-overview__label {
+    font-family: $font-primary;
+    font-size: 20px;
+    font-weight: $weight-bold;
+    color: $color-text;
+    margin-bottom: $spacing-sm;
+}
+
+.project-overview__text {
+    font-family: $font-primary;
+    font-size: 20px;
+    font-weight: $weight-light;
+    color: $color-text;
+    line-height: 1.8;
+
+    @include for-mobile {
+        font-size: 16px;
+    }
+}
+
+// ── Meta Bar ──────────────────────────────────────────────
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xl;
+    padding: $spacing-md 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    flex-wrap: wrap;
+
+    @include for-mobile {
+        gap: $spacing-sm;
+    }
+}
+
+.project-meta__item {
+    font-family: $font-primary;
+    font-size: 20px;
+    font-weight: $weight-light;
+    color: $color-text;
+}
+
+.project-meta__url {
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 20px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 50px;
+    color: $color-text;
+    font-size: 13px;
+    transition: $transition;
+
+    &:hover {
+        border-color: $color-accent;
+        color: $color-accent;
+    }
+
+    @include for-mobile {
+        margin-left: 0;
+    }
+}
+
+.project-meta__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid $color-accent;
+    border-radius: 50px;
+    color: $color-accent;
+    font-size: 0.8rem;
+    font-weight: $weight-medium;
+    text-decoration: none;
+    transition: $transition;
+
+    &:hover {
+        background: $color-accent;
+        color: $color-bg;
+    }
+}
+
+// ── Media ─────────────────────────────────────────────────
+
+.project-media {
+    //background-color: $color-bg;
+    padding: $spacing-lg 0 $spacing-xl;
+
+    @include for-mobile {
+        padding: $spacing-md 0 $spacing-lg;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+.project-media__video {
+    width: 80%;
+    margin: 0 auto $spacing-lg;
+    border-radius: 8px;
+    display: block;
+    overflow: hidden;
+
+    video {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 8px;
+    }
+
+    @include for-tablet {
+        width: 100%;
+    }
+
+    @include for-mobile {
+        width: 100%;
+    }
+}
+
+// ── Gallery Slider ────────────────────────────────────────
+
+.project-media__gallery {
+    overflow: hidden;
+    margin-bottom: $spacing-lg;
+    width: 100%;
+}
+
+.project-media__gallery-track {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+.project-media__gallery-item {
+    flex: 0 0 calc(33.333% - 11px);
+    max-width: calc(33.333% - 11px);
+
+    @include for-tablet {
+        flex: 0 0 calc(50% - 8px);
+        max-width: calc(50% - 8px);
+    }
+
+    @include for-mobile {
+        flex: 0 0 calc(100% - 0px);
+        max-width: 100%;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+    }
+}
+
+// ── Hero Image ────────────────────────────────────────────
+
+.project-media__hero-image {
+    //border-radius: 8px;
+    overflow: hidden;
+    margin: 0 auto;
+    text-align: center;
+
+    img {
+        border-radius: 8px;
+        width: 100%;
+        max-width: 900px;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+// ── Gallery Grid Layout (Emails) ─────────────────────────
+.project-media__image-grid {
+    columns: 3;
+    column-gap: $spacing-sm;
+
+    @include for-tablet {
+        columns: 2;
+    }
+
+    @include for-mobile {
+        columns: 1;
+    }
+}
+
+.project-media__image-grid-item {
+    break-inside: avoid;
+    margin-bottom: $spacing-sm;
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 4px;
+    }
+}
+
+// ── Brands List Layout (Earl Enterprises / Fujifilm) ─────
+.project-media__brands {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-media__brand-row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    padding: $spacing-lg 0;
+    border-bottom: 1px solid rgba($color-text, 0.05);
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    @include for-tablet {
+        flex-direction: column;
+        text-align: center;
+        gap: $spacing-md;
+    }
+}
+
+.project-media__brand-logo {
+    flex-shrink: 0;
+    width: 165px;
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    @include for-tablet {
+        width: 100px;
+    }
+}
+
+.project-media__brand-desc {
+    font-size: 20px;
+    line-height: 1.7;
+    color: rgba($color-text, 0.8);
+
+    @include for-mobile {
+        font-size: 16px;
+    }
+}

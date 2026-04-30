@@ -1,0 +1,108 @@
+// _contact.scss
+
+.section-contact {
+    background-color: $color-bg;
+    padding: $spacing-xl 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+
+    // Bottom blue glow
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: -300px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1400px;
+        height: 600px;
+        background: radial-gradient(ellipse at center, rgba(47, 144, 220, 0.3) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .container {
+        max-width: 800px;
+        position: relative;
+        z-index: 1;
+    }
+}
+
+
+
+// ============================================
+//  Ninja Forms Overrides
+// ============================================
+
+.nf-form-content input:not([type=button]),
+.nf-form-content textarea {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .2) !important;
+    border-radius: 30px;
+    color: #fff;
+    transition: all .5s;
+    min-height: 44px;
+    padding: 10px 20px;
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.nf-form-content textarea {
+    min-height: 120px;
+    border-radius: 16px;
+}
+
+.nf-form-content input[type=submit] {
+    // background: rgba(0, 0, 0, 0.2);
+    // backdrop-filter: blur(10px);
+    // -webkit-backdrop-filter: blur(10px);
+    // border: 1px solid rgba(255, 255, 255, .2) !important;
+    // color: #fff !important;
+    // border-radius: 30px !important;
+    // padding: 10px !important;
+    // min-height: 44px !important;
+    // transition: all .5s !important;
+    width: 160px !important;
+    // margin: 0 auto;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ecea54;
+    background: none;
+    border: 1px solid #ecea54 !important;
+    padding: 12px 32px;
+    min-height: 44px;
+    border-radius: 30px;
+    //cursor: pointer;
+    //transition: all 0.3s ease;
+}
+
+.nf-form-content input[type=submit]:hover {
+    background: #ecea54;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #ecea54 !important;
+    color: #000 !important;
+    transition: all .5s !important;
+}
+
+.nf-form-content label {
+    font-size: 15px !important;
+    font-weight: 300 !important;
+    line-height: 20px;
+}
+
+.nf-field-container {
+    text-align: center;
+}
+
+.nf-error-msg,
+.ninja-forms-req-symbol {
+    text-align: center !important;
+}

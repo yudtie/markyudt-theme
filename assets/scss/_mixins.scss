@@ -1,0 +1,19 @@
+// _mixins.scss
+
+@mixin for-tablet {
+    @media (max-width: $bp-tablet ) {
+        @content;
+    }
+}
+
+@mixin for-mobile {
+    @media (max-width: $bp-mobile ) {
+        @content;
+    }
+}
+
+@mixin for-desktop {
+    @media (min-width: $bp-desktop ) {
+        @content;
+    }
+}

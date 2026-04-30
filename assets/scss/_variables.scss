@@ -1,0 +1,37 @@
+// Colors
+$color-bg: #0a0a0a;
+$color-text: #ffffff;
+$color-accent: #ecea54;
+$color-accent-dark: #c9c83d; // Slightly darker for hover states
+$color-muted: #888888; // For secondary text, labels, dates
+
+// Typography
+$font-primary: 'Poppins', sans-serif;
+$font-display: 'EB Garamond', serif;
+
+// Font Weights
+$weight-light: 300;
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-semibold: 600;
+$weight-bold: 700;
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 4rem;
+$spacing-xl: 8rem;
+
+// Breakpoints
+$bp-mobile: 480px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1280px;
+
+// Layout
+$max-width: 1600px;
+$nav-height: 80px;
+
+// Transitions
+$transition: all 0.3s ease;

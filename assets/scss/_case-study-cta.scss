@@ -1,0 +1,153 @@
+// _case-study-cta.scss
+// Homepage teaser block for the performance case study
+
+.section-case-study-cta {
+    padding: $spacing-xl 0 0;
+    position: relative;
+    overflow: hidden;
+
+    // Subtle blue glow in background
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 900px;
+        height: 400px;
+        background: radial-gradient(ellipse at center, rgba(47, 144, 220, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
+}
+
+.cscta {
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-lg;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        padding: $spacing-lg;
+        background: rgba(255, 255, 255, 0.02);
+
+        @include for-tablet {
+            grid-template-columns: 1fr;
+            gap: $spacing-md;
+            padding: $spacing-md;
+        }
+    }
+
+    &__eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: $color-muted;
+        display: block;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__title {
+        font-family: $font-primary;
+        font-size: clamp(2rem, 4vw, 56px);
+        line-height: 1.15;
+        color: $color-text;
+        margin-bottom: $spacing-sm;
+        font-weight: $weight-semibold;
+
+        strong {
+            color: $color-accent;
+            font-family: $font-display;
+            font-style: italic;
+            font-weight: $weight-regular;
+        }
+    }
+
+    &__body {
+        font-size: 20px;
+        font-weight: $weight-light;
+        color: $color-text;
+        line-height: 1.7;
+        margin-bottom: $spacing-md;
+    }
+
+    &__btn {
+        display: inline-block;
+        font-family: $font-primary;
+        font-size: 12px;
+        font-weight: $weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: $color-accent;
+        background: none;
+        border: 1px solid $color-accent;
+        padding: 12px 32px;
+        min-height: 44px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: $transition;
+        text-decoration: none;
+        text-align: center;
+
+        &:hover {
+            background: $color-accent;
+            color: $color-bg;
+        }
+    }
+
+    &__buttons {
+        display: flex;
+        gap: $spacing-sm;
+
+        @include for-tablet {
+            flex-direction: column;
+        }
+    }
+
+    &__stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-sm;
+
+        @include for-mobile {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__stat {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: $spacing-sm;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+    }
+
+    &__stat-value {
+        font-family: $font-display;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: $weight-bold;
+        color: $color-accent;
+        line-height: 1;
+    }
+
+    &__stat-vs {
+        font-size: 20px;
+        color: $color-text;
+        font-weight: $weight-light;
+    }
+
+    &__stat-label {
+        font-size: 0.7rem;
+        color: $color-muted;
+        text-align: center;
+        line-height: 1.3;
+    }
+}

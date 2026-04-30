@@ -1,0 +1,220 @@
+// _hero.scss
+
+.section-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: $color-bg;
+    width: 100%;
+
+    // Blue gradient glow — top center
+    &::before {
+        content: '';
+        position: absolute;
+        top: -10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 60%;
+        background: radial-gradient(ellipse at center top,
+                rgba(0, 47, 78, .9) 40%,
+
+                transparent 70%);
+        filter: blur(60px);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding-top: 120px;
+        padding-bottom: 120px;
+        width: 100%;
+
+        @include for-tablet {
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        @include for-mobile {
+            padding-top: 80px;
+            padding-bottom: 60px;
+        }
+    }
+}
+
+.hero__headline {
+    font-family: $font-primary;
+    font-size: 76px;
+    font-weight: $weight-semibold;
+    line-height: 1.1;
+    color: $color-text;
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+    text-align: center;
+    width: 100%;
+
+    strong {
+        font-family: $font-display;
+        font-size: 90px;
+        font-weight: $weight-medium;
+        font-style: italic;
+        color: $color-accent;
+    }
+
+    @include for-tablet {
+        font-size: 64px;
+
+        strong {
+            font-size: 76px;
+        }
+    }
+
+    @include for-mobile {
+        font-size: 36px;
+        letter-spacing: -1px;
+
+        strong {
+            font-size: 44px;
+        }
+    }
+}
+
+.hero__subhead {
+    font-family: $font-primary;
+    font-size: 20px;
+    font-weight: $weight-light;
+    color: $color-text;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    text-align: center;
+
+    @include for-mobile {
+        font-size: 16px;
+    }
+}
+
+
+// Scroll indicator
+// .scroll-indicator {
+//     position: absolute;
+//     bottom: 40px;
+//     left: 50%;
+//     transform: translateX(-50%);
+//     z-index: 3;
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     gap: 8px;
+
+//     .scroll-text {
+//         color: $color-muted;
+//         font-size: 12px;
+//         text-transform: uppercase;
+//         letter-spacing: 2px;
+//     }
+
+//     .scroll-line {
+//         width: 1px;
+//         height: 60px;
+//         background: linear-gradient(to bottom, $color-accent 0%, transparent 100%);
+//         animation: scrollBounce 2s ease-in-out infinite;
+//     }
+// }
+
+// @keyframes scrollBounce {
+
+//     0%,
+//     100% {
+//         transform: translateY(0);
+//         opacity: 1;
+//     }
+
+//     50% {
+//         transform: translateY(10px);
+//         opacity: 0.5;
+//     }
+// }
+
+// ── Logo Carousel ─────────────────────────────────────────
+
+.hero-logos {
+    width: 100%;
+    position: relative;
+    padding: 40px 0 60px;
+    margin-top: $spacing-md;
+    overflow: hidden;
+}
+
+// Blue light image — sits behind logos
+.hero-logos__bg {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px; // ← contained oval width
+    max-width: 100%;
+    height: 100%;
+    background-image: url('/wp-content/uploads/blue_light.webp');
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-logos__carousel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+}
+
+.hero-logos__slide {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(350px);
+    transition: opacity 0.4s ease, transform 0.6s ease;
+    pointer-events: none;
+
+    // Entering from right — starting position
+    &.is-entering {
+        opacity: 0;
+        transform: translateX(350px);
+        transition: none; // no transition for initial placement
+    }
+
+    // Active — centered and visible
+    &.is-active {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+    }
+
+    // Exiting to left
+    &.is-exiting {
+        opacity: 0;
+        transform: translateX(-350px);
+    }
+
+    img {
+        height: 200px;
+        width: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.8));
+
+        @include for-mobile {
+            height: 130px;
+        }
+    }
+}

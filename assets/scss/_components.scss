@@ -1,0 +1,55 @@
+// _components.scss
+
+.btn {
+    display: inline-block;
+    font-family: $font-primary;
+    font-size: 14px;
+    font-weight: $weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 16px 32px;
+    border-radius: 4px;
+    transition: $transition;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background: $color-accent;
+    color: $color-bg;
+    border-color: $color-accent;
+
+    &:hover {
+        background: $color-accent-dark;
+        border-color: $color-accent-dark;
+        color: $color-bg;
+    }
+}
+
+.btn-outline {
+    background: transparent;
+    color: $color-text;
+    border-color: $color-text;
+
+    &:hover {
+        background: $color-text;
+        color: $color-bg;
+    }
+}
+
+.btn-outline-accent {
+    background: transparent;
+    color: $color-accent;
+    border-color: $color-accent;
+
+    &:hover {
+        background: $color-accent;
+        color: $color-bg;
+    }
+}
+
+.btn-lg {
+    padding: 18px 40px;
+    font-size: 14px;
+}

@@ -1,0 +1,62 @@
+// _base.scss
+
+.site-main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+section {
+    position: relative;
+    //overflow: hidden;
+}
+
+.container {
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: 0 40px;
+
+    @include for-mobile {
+        padding: 0 20px;
+    }
+}
+
+.section-subtitle {
+    color: $color-accent;
+    font-family: $font-primary;
+    font-size: 14px;
+    font-weight: $weight-bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-family: $font-primary;
+    font-size: 56px;
+    font-weight: $weight-light;
+    line-height: 1.1;
+    margin-bottom: 60px;
+    color: $color-text;
+
+    strong {
+        font-family: $font-display;
+        font-weight: $weight-semibold;
+        font-style: italic;
+        color: $color-accent;
+    }
+
+    em {
+        font-style: italic;
+        color: $color-accent;
+    }
+
+    @include for-tablet {
+        font-size: 36px;
+        margin-bottom: 40px;
+    }
+
+    @include for-mobile {
+        font-size: 32px;
+    }
+}
