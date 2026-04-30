@@ -401,10 +401,3 @@ get_template_part( 'template-parts/sections/contact' );
 
 ---
 
-## Still To Do
-- [ ] Open IONOS support ticket to normalize file ownership across `/wp-content/` (permanent fix for plugin update failures)
-- [ ] Add Performance Case Study to site navigation
-- [ ] Request indexing on case study page in Google Search Console
-- [ ] Run PageSpeed on case study page itself
-- [ ] Build 404.php
-- [ ] Test and fix all responsive/mobile layouts
