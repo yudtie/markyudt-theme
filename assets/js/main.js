@@ -5,6 +5,10 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    // Respect the OS "reduce motion" setting — used to skip smooth scrolling
+    // and the scroll-driven parallax below.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 
     // ----------------------------------------------------------
     // Mobile Nav Toggle
@@ -35,6 +39,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const logoSlides = document.querySelectorAll('.hero-logos__slide');
     if ( logoSlides.length > 0 ) {
         let current = 0;
+        let logoTimer = null;
+
+        // Force a clean single-active state — clears any leftover/stacked
+        // classes so exactly one logo is centered. Self-heals the pile-up
+        // that happens if rAF callbacks queue up while the tab is hidden.
+        function syncLogo() {
+            logoSlides.forEach((slide, i) => {
+                slide.classList.remove('is-exiting', 'is-entering');
+                slide.classList.toggle('is-active', i === current);
+            });
+        }
 
         function advanceLogo() {
             const currentSlide = logoSlides[current];
@@ -60,7 +75,33 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 600);
         }
 
-        setInterval(advanceLogo, 2500);
+        function startLogo() {
+            if (logoTimer === null) {
+                logoTimer = setInterval(advanceLogo, 2500);
+            }
+        }
+
+        function stopLogo() {
+            clearInterval(logoTimer);
+            logoTimer = null;
+        }
+
+        // Pause while the tab/page is hidden (setInterval keeps firing in the
+        // background but rAF is paused — that desync is what stacks the logos).
+        // On return, re-sync to one active slide, then resume.
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopLogo();
+            } else {
+                syncLogo();
+                startLogo();
+            }
+        });
+
+        // bfcache restore (back button from a project page) — re-sync too.
+        window.addEventListener('pageshow', syncLogo);
+
+        startLogo();
     }
 
 
@@ -108,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (targetElement) {
                 e.preventDefault();
-                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                targetElement.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
             }
         });
     });
@@ -123,6 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let parallaxInitialized = false;
 
     function initParallaxScrolling() {
+        if (reduceMotion) return; // honor prefers-reduced-motion
         const parallaxRows = document.querySelectorAll('.portfolio-parallax-row');
         if (parallaxRows.length === 0) return;
         if (parallaxInitialized) return;
@@ -222,7 +264,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return track.querySelector('.project-media__gallery-item').offsetWidth + 16;
             }
 
-            setInterval(() => {
+            function advanceGallery() {
                 current++;
                 const itemWidth = getItemWidth();
                 track.style.transition = 'transform 0.5s ease';
@@ -236,7 +278,22 @@ document.addEventListener('DOMContentLoaded', function () {
                         track.style.transform = `translateX(0px)`;
                     }, 520);
                 }
-            }, 3000);
+            }
+
+            // Pause when the tab is hidden so the interval can't drift out of
+            // sync with the CSS transition while backgrounded.
+            let galleryTimer = null;
+            const startGallery = () => {
+                if (galleryTimer === null) galleryTimer = setInterval(advanceGallery, 3000);
+            };
+            const stopGallery = () => {
+                clearInterval(galleryTimer);
+                galleryTimer = null;
+            };
+            document.addEventListener('visibilitychange', () => {
+                document.hidden ? stopGallery() : startGallery();
+            });
+            startGallery();
         }
     }
 
@@ -341,10 +398,38 @@ document.addEventListener('DOMContentLoaded', function () {
                 nextBtn.addEventListener('click', nextTestimonial);
             }
 
-            // Auto-advance every 8 seconds
-            setInterval(nextTestimonial, 8000);
+            // Auto-advance every 8 seconds — pause while the tab is hidden so
+            // the slide timing can't drift out of sync while backgrounded.
+            let testimonialTimer = null;
+            const startTestimonials = () => {
+                if (testimonialTimer === null) testimonialTimer = setInterval(nextTestimonial, 8000);
+            };
+            const stopTestimonials = () => {
+                clearInterval(testimonialTimer);
+                testimonialTimer = null;
+            };
+            document.addEventListener('visibilitychange', () => {
+                document.hidden ? stopTestimonials() : startTestimonials();
+            });
+            startTestimonials();
         }
     }
+
+    // ----------------------------------------------------------
+    // Project hero "← My Work" back link
+    // Go back in history if we came from the site; otherwise let the link
+    // navigate to its /#work href (e.g. landing here from an external link).
+    // ----------------------------------------------------------
+    const backLink = document.querySelector('.project-hero__back');
+    if (backLink) {
+        backLink.addEventListener('click', (e) => {
+            if (history.length > 1) {
+                e.preventDefault();
+                history.back();
+            }
+        });
+    }
+
 
     // ----------------------------------------------------------
     // Vimeo lightbox
@@ -357,9 +442,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const closeBtn = lightbox.querySelector('.vimeo-lightbox__close');
         const triggers = document.querySelectorAll('.project-card--video .project-card__trigger');
 
-        console.log('Vimeo lightbox init — found', triggers.length, 'video cards');
+        let lastFocused = null; // element to restore focus to on close
 
         function openLightbox(vimeoId) {
+            lastFocused = document.activeElement;
+
             const iframe = document.createElement('iframe');
             iframe.src = `https://player.vimeo.com/video/${vimeoId}?autoplay=1&title=0&byline=0&portrait=0`;
             iframe.allow = 'autoplay; fullscreen; picture-in-picture';
@@ -377,13 +464,18 @@ document.addEventListener('DOMContentLoaded', function () {
             lightbox.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('lightbox-open');
             embed.innerHTML = '';
+
+            // Return focus to the card that opened the lightbox
+            if (lastFocused && typeof lastFocused.focus === 'function') {
+                lastFocused.focus();
+            }
+            lastFocused = null;
         }
 
         triggers.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 const id = btn.dataset.vimeoId;
-                console.log('Card clicked, vimeo id:', id);
                 if (id) openLightbox(id);
             });
         });
@@ -395,8 +487,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+            if (!lightbox.classList.contains('is-open')) return;
+
+            if (e.key === 'Escape') {
                 closeLightbox();
+                return;
+            }
+
+            // Focus trap — the Vimeo iframe is cross-origin so the close button
+            // is the only reliably focusable control; pin focus to it so Tab
+            // can't escape to the page behind the modal.
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                closeBtn.focus();
             }
         });
     }
