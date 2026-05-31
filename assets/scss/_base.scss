@@ -11,6 +11,15 @@ section {
     //overflow: hidden;
 }
 
+// Offset anchored sections so smooth-scroll targets clear the fixed pill nav
+section[id] {
+    scroll-margin-top: 100px;
+
+    @include for-tablet {
+        scroll-margin-top: 80px;
+    }
+}
+
 .container {
     max-width: $max-width;
     margin: 0 auto;

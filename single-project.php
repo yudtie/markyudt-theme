@@ -61,7 +61,7 @@
         <?php endif; ?>
 
         <div class="project-hero__content">
-            <a href="<?php echo esc_url(home_url('/#work')); ?>" class="project-hero__back" onclick="event.preventDefault(); if (history.length > 1) { history.back(); } else { window.location.href = this.href; }">
+            <a href="<?php echo esc_url(home_url('/#work')); ?>" class="project-hero__back">
                 ← My Work
             </a>
             <h1 class="project-hero__title"><?php the_title(); ?></h1>
@@ -128,7 +128,8 @@
                         <?php foreach ($gallery_images as $image) : ?>
                             <div class="project-media__image-grid-item">
                                 <img src="<?php echo esc_url($image['url']); ?>"
-                                    alt="<?php echo esc_attr($image['alt']); ?>">
+                                    alt="<?php echo esc_attr($image['alt']); ?>"
+                                    loading="lazy" decoding="async">
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -141,7 +142,8 @@
                             <div class="project-media__brand-row">
                                 <div class="project-media__brand-logo">
                                     <img src="<?php echo esc_url($brand['logo']['url']); ?>"
-                                        alt="<?php echo esc_attr($brand['logo']['alt']); ?>">
+                                        alt="<?php echo esc_attr($brand['logo']['alt']); ?>"
+                                        loading="lazy" decoding="async">
                                 </div>
                                 <div class="project-media__brand-desc">
                                     <?php echo wp_kses_post(nl2br($brand['description'])); ?>
@@ -169,14 +171,16 @@
                                 <?php foreach ($gallery as $image) : ?>
                                     <div class="project-media__gallery-item">
                                         <img src="<?php echo esc_url($image['url']); ?>"
-                                            alt="<?php echo esc_attr($image['alt']); ?>">
+                                            alt="<?php echo esc_attr($image['alt']); ?>"
+                                            loading="lazy" decoding="async">
                                     </div>
                                 <?php endforeach; ?>
                                 <?php if (count($gallery) > 3) : ?>
                                     <?php foreach ($gallery as $image) : ?>
                                         <div class="project-media__gallery-item">
                                             <img src="<?php echo esc_url($image['url']); ?>"
-                                                alt="<?php echo esc_attr($image['alt']); ?>">
+                                                alt="<?php echo esc_attr($image['alt']); ?>"
+                                                loading="lazy" decoding="async">
                                         </div>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -187,7 +191,8 @@
                     <?php if ($hero_image) : ?>
                         <div class="project-media__hero-image">
                             <img src="<?php echo esc_url($hero_image['url']); ?>"
-                                alt="<?php echo esc_attr($hero_image['alt']); ?>">
+                                alt="<?php echo esc_attr($hero_image['alt']); ?>"
+                                loading="lazy" decoding="async">
                         </div>
                     <?php endif; ?>
 

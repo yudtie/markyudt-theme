@@ -60,37 +60,63 @@
     }
 }
 
-// Full width image rows
+// Full-width parallax image rows
 .about__image-rows {
     width: 100%;
     overflow: hidden;
-    margin-top: $spacing-lg;
+    position: relative;
+    z-index: 1;
+
+    // Pull the rows up so they sit behind the about copy. The exact overlap
+    // is design-tuned per breakpoint — adjust these if the text/image overlap
+    // looks off on a given screen size.
+    margin-top: -475px;
+
+    @include for-tablet {
+        margin-top: -300px;
+    }
+
+    @include for-mobile {
+        margin-top: -160px;
+    }
 }
 
-.about__image-row {
+.portfolio-parallax-row {
+    width: 100%;
     overflow: hidden;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
 
     &:last-child {
         margin-bottom: 0;
     }
 }
 
-.about__image-row .parallax-track {
+.parallax-track {
     display: flex;
-    gap: 16px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: max-content;
     will-change: transform;
-    transition: transform 0.1s linear;
+}
+
+.parallax-item {
+    position: relative;
+    width: 365px;
+    height: 280px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+
+    @include for-mobile {
+        width: 240px;
+        height: 184px;
+    }
 
     img {
-        flex: 0 0 auto;
-        height: 200px;
-        width: auto;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
-        border-radius: 4px;
-
-        @include for-mobile {
-            height: 140px;
-        }
     }
 }

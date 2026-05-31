@@ -340,8 +340,8 @@ function markyudt_json_ld_schema()
 			),
 			'url'           => 'https://markyudt.com/performance-case-study/',
 			'mainEntityOfPage' => 'https://markyudt.com/performance-case-study/',
-			'datePublished' => '2026-04-10', // UPDATE to actual publish date
-			'dateModified'  => '2026-04-10', // UPDATE when you modify the page
+			'datePublished' => get_the_date('c'),          // pulled from the page itself
+			'dateModified'  => get_the_modified_date('c'), // updates when the page is edited
 			'about'         => array(
 				array(
 					'@type' => 'Thing',
@@ -373,7 +373,7 @@ function markyudt_json_ld_schema()
 		$project_year     = get_field('project_year');
 		$project_category = get_field('project_category');
 		$project_tags     = get_field('project_tags');
-		$project_url      = get_field('project_url');
+		$project_url      = get_field('live_site_url');
 		$project_overview = get_field('project_overview');
 		$thumbnail_url    = get_the_post_thumbnail_url(get_the_ID(), 'full');
 

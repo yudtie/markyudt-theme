@@ -29,7 +29,9 @@
 				foreach ($logos as $index => $logo) : ?>
 					<div class="hero-logos__slide<?php echo $index === 0 ? ' is-active' : ''; ?>">
 						<img src="<?php echo esc_url($uploads . $logo['file']); ?>"
-							alt="<?php echo esc_attr($logo['alt']); ?>">
+							alt="<?php echo esc_attr($logo['alt']); ?>"
+							decoding="async"
+							loading="<?php echo $index === 0 ? 'eager' : 'lazy'; ?>">
 					</div>
 				<?php endforeach; ?>
 			</div>

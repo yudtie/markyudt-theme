@@ -7,85 +7,85 @@
 		</div>
 	</div>
 
-	<div style="width: 100%; overflow: hidden; padding: 0px 0; margin-top: -475px; position: relative; z-index: 1;">
+	<div class="about__image-rows">
 
 		<!-- ROW 1 - Slides LEFT -->
-		<div class="portfolio-parallax-row" data-parallax-direction="left" style="width: 100%; overflow: hidden; margin-bottom: 8px;">
-			<div class="parallax-track" style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; width: max-content;">
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2008.webp" alt="GC2008" style="width: 100%; height: 100%; object-fit: cover;">
+		<div class="portfolio-parallax-row" data-parallax-direction="left">
+			<div class="parallax-track">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2008.webp" alt="Global Conference 2008 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/pincraft-1.webp" alt="Pincraft" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/pincraft-1.webp" alt="Pincraft" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/work4.webp" alt="oncotypeDX" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/work4.webp" alt="oncotypeDX" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/HRcorp-5.webp" alt="HR Corp" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/HRcorp-5.webp" alt="Hard Rock corporate site" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2017.webp" alt="GC2017" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2017.webp" alt="Global Conference 2017 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2016-6.webp" alt="GC2016" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2016-6.webp" alt="Global Conference 2016 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/rockshop2014-email.webp" alt="Rock Shop" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/rockshop2014-email.webp" alt="Rock Shop 2014 email" loading="lazy" decoding="async">
 				</div>
 			</div>
 		</div>
 
 		<!-- ROW 2 - Slides RIGHT -->
-		<div class="portfolio-parallax-row" data-parallax-direction="right" style="width: 100%; overflow: hidden; margin-bottom: 8px;">
-			<div class="parallax-track" style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; width: max-content;">
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2012.webp" alt="GC2012" style="width: 100%; height: 100%; object-fit: cover;">
+		<div class="portfolio-parallax-row" data-parallax-direction="right">
+			<div class="parallax-track">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2012.webp" alt="Global Conference 2012 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2014-hero2.webp" alt="GC2014" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2014-hero2.webp" alt="Global Conference 2014 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/oncotypeDX-3.webp" alt="Project 8" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/oncotypeDX-3.webp" alt="oncotypeDX campaign" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/zachsQuest-3.webp" alt="Project 6" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/zachsQuest-3.webp" alt="Zach's Quest" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/global-email-2012.webp" alt="emails" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/global-email-2012.webp" alt="Global email 2012" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2013.webp" alt="GC2013" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2013.webp" alt="Global Conference 2013 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 8px; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2015-4.webp" alt="GC2015" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2015-4.webp" alt="Global Conference 2015 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/roxtars-2.webp" alt="Roxtars" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/roxtars-2.webp" alt="Roxtars" loading="lazy" decoding="async">
 				</div>
 			</div>
 		</div>
 
 		<!-- ROW 3 - Slides LEFT -->
-		<div class="portfolio-parallax-row" data-parallax-direction="left" style="width: 100%; overflow: hidden; margin-bottom: 0;">
-			<div class="parallax-track" style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; width: max-content;">
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/GC2011.webp" alt="GC2011" style="width: 100%; height: 100%; object-fit: cover;">
+		<div class="portfolio-parallax-row" data-parallax-direction="left">
+			<div class="parallax-track">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/GC2011.webp" alt="Global Conference 2011 website" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/rpm-4.webp" alt="RPM" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/rpm-4.webp" alt="RPM" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 5px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/nyysteak-2.webp" alt="NYY Steak" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/nyysteak-2.webp" alt="NYY Steak" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/awebrand-1.webp" alt="AWE" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/awebrand-1.webp" alt="AWE brand" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/zydelig-chapters.webp" alt="Zydelig" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/zydelig-chapters.webp" alt="Zydelig chapters" loading="lazy" decoding="async">
 				</div>
-				<div class="parallax-item" style="position: relative; width: 365px; height: 280px; flex-shrink: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);">
-					<img src="/wp-content/uploads/global-conference.webp" alt="Global Conference" style="width: 100%; height: 100%; object-fit: cover;">
+				<div class="parallax-item">
+					<img src="/wp-content/uploads/global-conference.webp" alt="Global Conference" loading="lazy" decoding="async">
 				</div>
 			</div>
 		</div>

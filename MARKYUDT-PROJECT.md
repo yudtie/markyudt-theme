@@ -176,7 +176,7 @@ $transition:        all 0.3s ease;
 | Project Year | `project_year` | Text | e.g. 2023 |
 | Project Category | `project_category` | Text | e.g. WordPress |
 | Project Tags | `project_tags` | Text | Comma separated |
-| Live Site URL | `project_url` | URL | |
+| Live Site URL | `live_site_url` | URL | |
 | Hero Image | `project_hero_image` | Image | Full page screenshot |
 | Page Hero Background | `page_hero_bg` | Image | Blurred bg on project page |
 | Project Video | `project_video` | File | Self-hosted mp4 |
@@ -406,5 +406,5 @@ get_template_part( 'template-parts/sections/contact' );
 - [ ] Add Performance Case Study to site navigation
 - [ ] Request indexing on case study page in Google Search Console
 - [ ] Run PageSpeed on case study page itself
-- [ ] Build 404.php
+- [x] Build 404.php
 - [ ] Test and fix all responsive/mobile layouts

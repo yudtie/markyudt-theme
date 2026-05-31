@@ -30,7 +30,7 @@
 		</div> -->
 
 		<div class="footer__bottom">
-			<p>&copy; <?php echo date('Y'); ?> Mark Yudt &mdash; Website Management Specialist</p>
+			<p>&copy; <?php echo esc_html( wp_date('Y') ); ?> Mark Yudt &mdash; Website Management Specialist</p>
 		</div>
 
 	</div>
