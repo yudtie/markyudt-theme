@@ -1,0 +1,81 @@
+// _404.scss
+
+.error-404 {
+    min-height: 100vh;
+    width: 100%;
+    background-color: $color-bg; // fallback while image loads / on uncovered edges
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.error-404__content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 600px;
+    padding: 0 $spacing-md;
+
+    // Push the message below the glass break (near image center).
+    // Tweak this value after first render if it overlaps the crack.
+    padding-top: 58vh;
+
+    @include for-tablet {
+        padding-top: 60vh;
+    }
+
+    @include for-mobile {
+        padding-top: 62vh;
+    }
+}
+
+.error-404__title {
+    font-family: $font-display;
+    font-style: italic;
+    font-weight: $weight-medium;
+    font-size: 40px;
+    line-height: 1.2;
+    color: $color-accent;
+    margin-bottom: $spacing-sm;
+
+    @include for-mobile {
+        font-size: 28px;
+    }
+}
+
+.error-404__text {
+    font-family: $font-primary;
+    font-weight: $weight-light;
+    font-size: 18px;
+    line-height: 1.7;
+    color: $color-text;
+    margin-bottom: $spacing-md;
+
+    @include for-mobile {
+        font-size: 16px;
+    }
+}
+
+.error-404__home-link {
+    display: inline-block;
+    font-family: $font-primary;
+    font-size: 12px;
+    font-weight: $weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: $color-accent;
+    background: none;
+    border: 1px solid $color-accent;
+    border-radius: 30px;
+    padding: 12px 32px;
+    text-decoration: none;
+    transition: $transition;
+
+    &:hover {
+        background: $color-accent;
+        color: $color-bg;
+    }
+}
