@@ -56,6 +56,19 @@ a {
   color: inherit;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 body {
   font-family: "Poppins", sans-serif;
   font-size: 16px;
@@ -99,6 +112,15 @@ a:hover {
 
 section {
   position: relative;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 768px) {
+  section[id] {
+    scroll-margin-top: 80px;
+  }
 }
 
 .container {
@@ -365,7 +387,8 @@ section {
 }
 .site-header.open .nav-menu {
   transform: translateX(0);
-  transition: all 0.3s ease-in;
+  visibility: visible;
+  transition: transform 0.3s ease-in, visibility 0s;
 }
 .site-header.open .nav-toggle__bar:nth-child(1) {
   top: 6px;
@@ -406,7 +429,8 @@ section {
     padding-top: 7em;
     z-index: -1;
     transform: translateX(-100%);
-    transition: all 0.2s ease-in;
+    visibility: hidden;
+    transition: transform 0.2s ease-in, visibility 0s linear 0.2s;
   }
   .nav-menu__list {
     display: block;
@@ -709,35 +733,60 @@ section {
 .about__image-rows {
   width: 100%;
   overflow: hidden;
-  margin-top: 4rem;
+  position: relative;
+  z-index: 1;
+  margin-top: -475px;
+}
+@media (max-width: 768px) {
+  .about__image-rows {
+    margin-top: -300px;
+  }
+}
+@media (max-width: 480px) {
+  .about__image-rows {
+    margin-top: -160px;
+  }
 }
 
-.about__image-row {
+.portfolio-parallax-row {
+  width: 100%;
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
-.about__image-row:last-child {
+.portfolio-parallax-row:last-child {
   margin-bottom: 0;
 }
 
-.about__image-row .parallax-track {
+.parallax-track {
   display: flex;
-  gap: 16px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: -moz-max-content;
+  width: max-content;
   will-change: transform;
-  transition: transform 0.1s linear;
 }
-.about__image-row .parallax-track img {
-  flex: 0 0 auto;
-  height: 200px;
-  width: auto;
-  -o-object-fit: cover;
-     object-fit: cover;
-  border-radius: 4px;
+
+.parallax-item {
+  position: relative;
+  width: 365px;
+  height: 280px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 @media (max-width: 480px) {
-  .about__image-row .parallax-track img {
-    height: 140px;
+  .parallax-item {
+    width: 240px;
+    height: 184px;
   }
+}
+.parallax-item img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .section-work {
@@ -2470,4 +2519,84 @@ section {
 
 body.lightbox-open {
   overflow: hidden;
+}
+
+.error-404 {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #0a0a0a;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.error-404__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 600px;
+  padding: 0 2rem;
+  padding-top: 58vh;
+}
+@media (max-width: 768px) {
+  .error-404__content {
+    padding-top: 60vh;
+  }
+}
+@media (max-width: 480px) {
+  .error-404__content {
+    padding-top: 62vh;
+  }
+}
+
+.error-404__title {
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.2;
+  color: #ecea54;
+  margin-bottom: 1rem;
+}
+@media (max-width: 480px) {
+  .error-404__title {
+    font-size: 28px;
+  }
+}
+
+.error-404__text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+@media (max-width: 480px) {
+  .error-404__text {
+    font-size: 16px;
+  }
+}
+
+.error-404__home-link {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #ecea54;
+  background: none;
+  border: 1px solid #ecea54;
+  border-radius: 30px;
+  padding: 12px 32px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.error-404__home-link:hover {
+  background: #ecea54;
+  color: #0a0a0a;
 }/*# sourceMappingURL=main.css.map */
